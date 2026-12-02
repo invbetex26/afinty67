@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEKEEN — Comprar saldo</title>
+<link rel="stylesheet" href="../styles/all.min.css">
+<style>
+:root{--rojo:#e7302a;--azul:#0a5f92;--azul-osc:#114366;--mut:#5b6b7a}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7fa;color:#1b2733}
+header{background:var(--azul-osc);padding:14px 22px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--rojo),#9A1413);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+header span{color:#fff;font-weight:800;letter-spacing:2px}
+main{max-width:640px;margin:50px auto;background:#fff;border-radius:14px;padding:36px;box-shadow:0 6px 24px rgba(17,67,102,.1);border-top:4px solid var(--rojo)}
+h1{color:var(--azul-osc);font-size:24px;margin-bottom:8px}
+p{color:var(--mut);line-height:1.6}
+.precios{margin:24px 0;display:grid;gap:12px}
+.plan{border:1px solid #e3e9ef;border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.plan b{color:var(--azul-osc)}
+.plan .monto{color:var(--rojo);font-weight:800}
+a.volver{color:var(--azul);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo">S</div><span>SEEKEEN</span></header>
+<main>
+<h1>Comprar saldo</h1>
+<p>El saldo se utiliza para realizar consultas en los módulos de la plataforma. Elige un paquete y contacta a soporte para procesar tu recarga.</p>
+<div class="precios">
+  <div class="plan"><b>Paquete Básico</b><span class="monto">Consultas x 10</span></div>
+  <div class="plan"><b>Paquete Pro</b><span class="monto">Consultas x 50</span></div>
+  <div class="plan"><b>Paquete Empresa</b><span class="monto">Consultas x 200</span></div>
+</div>
+<p style="font-size:14px">Para recargar, escríbenos desde el módulo de <b>Soporte / Tickets</b> indicando tu usuario y el paquete elegido.</p>
+<p style="margin-top:20px"><a class="volver" href="index.html">← Volver al panel</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<html lang="en"><head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0;">
+        <meta name="description" content="">
+        <meta name="author" content="">
+        <title>seeker</title>
+        <link rel="stylesheet" href="../styles/font-awesome.css">
+        <link rel="stylesheet" type="text/css" href="../styles/estilos.css" media="all">
+        <link rel="stylesheet" type="text/css" href="../styles/adaptative.css" media="all">
+        <link rel="stylesheet" href="../styles/main.css">
+        <link rel="stylesheet" type="text/css" href="../styles/jquery.dataTables.css">
+        <link rel="stylesheet" href="../styles/font-awesome.css">
+        <link href="../styles/imageuploadify.min.css" rel="stylesheet">
+
+        <script src="../scripts/jquery-1.10.2.js"></script>
+        <script src="../scripts/bootstrap.min.js"></script>
+        <script src="../scripts/jquery.min.js"></script>
+        <script src="../scripts/main.js"></script>
+        <script src="../scripts/script.js"></script>
+
+        <script type="text/javascript" language="javascript" src="../scripts/jquery.dataTables.js"></script>
+        <link href="../styles/fullcalendar.min.css" rel="stylesheet">
+        <link href="../styles/fullcalendar.print.css" rel="stylesheet" media="print">
+        <script src="../scripts/moment.min.js"></script>
+        <script src="../scripts/fullcalendar.min.js"></script>
+        <script type="text/javascript" src="../scripts/imageuploadify.min.js"></script>
+        <script src="../scripts/bootstrap.min.js"></script>
+        <script src="../scripts/mins.js"></script>
+    </head>
+
+    <body>
+        <div></div>
+        <div id="contenedor_main">
+            <header>
+                <div class="lineatop"></div>
+
+                <div class="contenedor">
+                    <div class="aftr">
+                        <div class="slidmen">
+                            <div class="posrelat">
+                                <div class="inforight">
+                                    <div class="infoperfil">
+                                        <img src="../images/icon-perfil.png">
+                                        <p class="datosperfil">
+                                            <strong>SEEKER-V6</strong><br>
+                                            Usuario de busqueda avanzada
+                                        </p>
+
+                                        <div class="clear"></div>
+                                    </div>
+                                    <div class="boxconfig">
+                                        <a href="#" class="tuercbtn"></a>
+
+                                        <div class="boxoption" style="display: none;">
+                                            <ul>
+                                                <li><a href="ayuda.html">Ayuda</a></li>
+                                                <li><a href="#" id="openModal">Costos</a></li>
+                                                <li><a href="../pages/saldo.html" target="_blank">comprar saldo</a></li>
+                                                <li><a href="../pages/home.html">Salir</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+
+                                <p class="menuprincipal fa fa-bars"></p>
+                            </div>
+                        </div>
+
+                        <div class="clear"></div>
+                    </div>
+                </div>
+            </header>
+            <div class="boxmenuprin">
+                <ul class="contenmenu">
+                    <div class="menuleft">
+                        <li><a href="../pages/index.html" class="btnm fa fa-angle-right">Consulta Individual</a></li>
+                    </div>
+                </ul>
+            </div>
+
+            
+            <br>
+            <br>
+            <div id="fecha-hora" align="center">Miércoles 2 de Diciembre del 2026 a Horas 16:31</div>
+
+            <div class="boxcent">
+                <h2 class="titrojo">Generar Consulta - Individual</h2>
+                <p class="texto">
+                    Puede realizar su consulta ingresando el DNI de la persona, <br>
+                    o seleccione un tipo eleccion para cambiar la forma de busqueda.
+                </p>
+
+                <div class="centvalid">
+                    <!--<form method="POST"  action="index.php?view=mostrar"> -->
+                    <form method="POST" action="/seeker/index" id="form_buscado" onsubmit="onSubmitForm(event)">
+                        <div class="row">
+                            <div class="validleft">
+                                <span class="label">Tipo de eleccion:</span>
+                                <select name="tipo_bus" id="tipo_bus" onchange="valido_busqueda(this.value);" class="campowhite tipelecc">
+                                    <option value="1">Documento</option>
+                                    <option value="2">Nombres</option>
+                                    <option value="3">Telefono</option>
+                                    <option value="4">Ruc</option>
+                                    <option value="6">CarnetExtran</option>
+                                </select>
+                            </div>
+                            <div class="validleft validright div_dni" style="display: block;">
+                                <span class="label">DNI :</span>
+                                <input type="text" name="dni" id="campo_dni" class="campowhite tipedni" autofocus maxlength="8" placeholder="Ingrese 8 dígitos">
+                            </div>
+                            <div class="validleft validright div_ruc" style="display: none;">
+                                <span class="label">RUC :</span>
+                                <input type="text" name="ruc" id="ruc" class="campowhite tipedni" autofocus>
+                            </div>
+                            <div class="validleft validright div_numero" style="display: none;">
+                                <span class="label">NUM :</span>
+                                <input type="text" name="Telefono" placeholder="Ingrese el numero" id="campo_Telefono" class="campowhite tipedni" autofocus>
+                            </div>
+                            <div class="validleft validright div_ce" style="display: none;">
+                                <span class="label">CE :</span>
+                                <input type="text" name="CE" placeholder="Ingrese el numero" id="campo_ce" class="campowhite tipedni" autofocus>
+                            </div>
+
+                            <div class="validleft validbtn">
+                                <input type="submit" class="btnbusc" value="Buscar">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="validleft bus_nombres" style="display: none; width: 30% !important; float: right;">
+                                <label class="label">Apellido Materno:</label>
+                                <input type="text" name="materno_busqueda" class="campowhite tipedni" autofocus>
+                            </div>
+                            <div class="validleft bus_nombres" style="display: none; width: 34% !important;">
+                                <label class="label">Nombre Completo:</label>
+                                <input type="text" name="nombre_busqueda" id="campo_nombre" class="campowhite tipedni" autofocus>
+                            </div>
+                            <div class="validleft bus_nombres" style="display: none; width: 30% !important;">
+                                <label class="label">Apellido Paterno:</label>
+                                <input type="text" name="paterno_busqueda" class="campowhite tipedni" autofocus>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="validleft bus_ubicacion" style="display: none; width: 100% !important; float: right;">
+                                <label class="label">DPTO-PROV-DIST:</label>
+                                <input style="width: 300px;" type="text" name="ubicacion_busqueda" class="campowhite tipedni" autofocus placeholder="LIMA-LIMA-LIMA" onkeyup="this.value=this.value.toUpperCase();">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <br>
+            <br>
+            <br>
+            <div class="row" id="alerta_error" style="display: block;">
+                <div class="col-md-1"></div>
+                
+            </div>
+
+
+            
+
+
+            <div id="div_cargo"></div>
+            <div class="modalload" id="modalload" style="display: none;">
+                <div class="boxload">
+                    <img src="../images/gif-load.gif">
+                    <p class="texto">Cargando...</p>
+                </div>
+            </div>
+
+            <style>
+                /* Estilos para el modal */
+                .modal {
+                    display: none; /* Oculto por defecto */
+                    position: fixed;
+                    z-index: 14;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    overflow: auto;
+                    background-color: rgba(0, 0, 0, 0.4); /* Fondo negro con opacidad */
+                    /*    display: flex;*/
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .modal-content {
+/*                    background-color: #ffffff;*/
+                    border-radius: 8px;
+                    padding: 20px 30px;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                    width: 300px; /* Ajuste del tamaño del modal */
+                    max-width: 90%;
+                    text-align: center;
+                    background-color: #efefeb;
+                    font-family: system-ui;
+                }
+
+                .close {
+                    color: #000;
+                    font-size: 20px;
+                    font-weight: bold;
+                    position: absolute;
+                    top: 10px;
+                    right: 15px;
+                    cursor: pointer;
+                }
+
+                .close:hover,
+                .close:focus {
+                    color: #000;
+                }
+
+                h2 {
+                    font-size: 1.5em;
+                    margin-bottom: 15px;
+                    color: #333;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 10px;
+                }
+
+                th,
+                td {
+                    padding: 8px;
+                    text-align: left;
+                    border-bottom: 1px solid #ddd;
+                    font-size: 0.9em;
+                }
+
+                th {
+                    background-color: #efefeb;
+                    font-weight: bold;
+                }
+
+                tr:hover {
+                    background-color: #f1f1f1;
+                }
+
+                @media screen and (max-width: 780px) {
+                    .modal-content {
+                        height: auto;
+                        min-height: auto; 
+                    }
+                }
+                p.alert.alert-danger {
+                    font-family: system-ui;
+                }
+            </style>
+
+            <!-- Modal Structure -->
+            <div id="costModal" class="modal" style="display: none;">
+                <div class="modal-content" id="content_modal_precios">
+                    <span class="close">×</span>
+                    <h2>Costos por Consulta</h2>
+                    <table>
+                        <tbody><tr>
+                            <th>Consulta</th>
+                            <th>Costo</th>
+                        </tr>
+                        <tr>
+                            <td>Consulta x DNI</td>
+                            <td>5 creditos</td>
+                        </tr>
+                        <tr>
+                            <td>Consulta x Celular</td>
+                            <td>5 creditos</td>
+                        </tr>
+                        <tr>
+                            <td>Consulta x RUC</td>
+                            <td>5 creditos</td>
+                        </tr>
+                        <tr>
+                            <td>Consulta x CE:</td>
+                            <td>5 creditos</td>
+                        </tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <footer>
+                <div class="contenedor">
+                    <div class="foot-left">
+                        <p>
+                            <br>
+                            <strong>SEEKER-V6</strong> © 2025 Seeker-v6.com
+                        </p>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </footer>
+        </div>
+
+        <script type="text/javascript" src="../scripts/imageuploadify.min.js"></script>
+        <script src="../scripts/bootstrap.min.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $('input[type="file"]').imageuploadify();
+            });
+        </script>
+    <script type="module" src="../scripts/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;694c30188e164c27baf72de0544c6663&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+
+<style type="text/css">
+    @media print {
+        .iconprint {
+            display: none !important;
+        }
+        .footer {
+            display: none !important;
+        }
+        .slidmen {
+            display: none !important;
+        }
+        title {
+            display: none !important;
+        }
+        .boxdisplay {
+            display: none !important;
+        }
+    }
+</style>
+
+
+
+
+
+<script>
+    const _0xa9d6d7=_0x200b;function _0x200b(_0x42705b,_0x483bb8){const _0x238634=_0x2386();return _0x200b=function(_0x200b22,_0x24bcba){_0x200b22=_0x200b22-0x1d2;let _0x52b04a=_0x238634[_0x200b22];return _0x52b04a;},_0x200b(_0x42705b,_0x483bb8);}(function(_0x45f743,_0x1e2179){const _0x1aefe1=_0x200b,_0x163af4=_0x45f743();while(!![]){try{const _0x1fc2d5=-parseInt(_0x1aefe1(0x21d))/0x1+-parseInt(_0x1aefe1(0x1f3))/0x2*(parseInt(_0x1aefe1(0x1ed))/0x3)+parseInt(_0x1aefe1(0x1e4))/0x4*(-parseInt(_0x1aefe1(0x1e6))/0x5)+-parseInt(_0x1aefe1(0x213))/0x6*(parseInt(_0x1aefe1(0x1f5))/0x7)+-parseInt(_0x1aefe1(0x1dd))/0x8*(-parseInt(_0x1aefe1(0x1f8))/0x9)+-parseInt(_0x1aefe1(0x1db))/0xa*(-parseInt(_0x1aefe1(0x1d4))/0xb)+-parseInt(_0x1aefe1(0x1d6))/0xc*(-parseInt(_0x1aefe1(0x1e7))/0xd);if(_0x1fc2d5===_0x1e2179)break;else _0x163af4['push'](_0x163af4['shift']());}catch(_0x21f783){_0x163af4['push'](_0x163af4['shift']());}}}(_0x2386,0x2115e));window['history'][_0xa9d6d7(0x1ff)]&&window['history'][_0xa9d6d7(0x1ff)](null,null,window[_0xa9d6d7(0x204)]['href']);document[_0xa9d6d7(0x1df)](_0xa9d6d7(0x1e8),function(){const _0x274527=_0xa9d6d7;document[_0x274527(0x205)](_0x274527(0x1dc))[_0x274527(0x221)]='1',validarLongitud();}),document['getElementById'](_0xa9d6d7(0x1dc))[_0xa9d6d7(0x1df)](_0xa9d6d7(0x1d7),function(){validarLongitud();});function validarLongitud(){const _0x362f1d=_0xa9d6d7,_0x45b37a=document['getElementById']('tipo_bus')[_0x362f1d(0x221)];let _0x2fcb27=null;switch(_0x45b37a){case'1':_0x2fcb27=document[_0x362f1d(0x205)](_0x362f1d(0x223)),_0x2fcb27[_0x362f1d(0x1fd)]=0x8,_0x2fcb27[_0x362f1d(0x200)]=_0x362f1d(0x211);break;case'3':_0x2fcb27=document[_0x362f1d(0x205)](_0x362f1d(0x1f6)),_0x2fcb27['maxLength']=0x9,_0x2fcb27['placeholder']=_0x362f1d(0x1fc);break;case'4':_0x2fcb27=document[_0x362f1d(0x205)]('ruc'),_0x2fcb27[_0x362f1d(0x1fd)]=0xb,_0x2fcb27['placeholder']='Ingrese\x2011\x20dígitos';break;case'6':_0x2fcb27=document[_0x362f1d(0x205)](_0x362f1d(0x1f0)),_0x2fcb27[_0x362f1d(0x1fd)]=0x9,_0x2fcb27[_0x362f1d(0x200)]='Ingrese\x209\x20dígitos';break;default:break;}document[_0x362f1d(0x20b)](_0x362f1d(0x1e3))[_0x362f1d(0x1fe)]['display']=_0x45b37a==='1'?_0x362f1d(0x1f9):_0x362f1d(0x219),document['querySelector'](_0x362f1d(0x220))[_0x362f1d(0x1fe)][_0x362f1d(0x1e1)]=_0x45b37a==='3'?'block':_0x362f1d(0x219),document[_0x362f1d(0x20b)](_0x362f1d(0x1ec))[_0x362f1d(0x1fe)][_0x362f1d(0x1e1)]=_0x45b37a==='4'?_0x362f1d(0x1f9):'none',document[_0x362f1d(0x20b)]('.div_ce')['style']['display']=_0x45b37a==='6'?_0x362f1d(0x1f9):_0x362f1d(0x219),_0x2fcb27&&_0x2fcb27['addEventListener'](_0x362f1d(0x1de),function(_0x520674){const _0x14cede=_0x362f1d;!/\d/[_0x14cede(0x1da)](_0x520674[_0x14cede(0x1ee)])&&_0x520674['preventDefault']();});}document['getElementById'](_0xa9d6d7(0x21b))[_0xa9d6d7(0x1df)]('submit',function(_0x5cb840){const _0x9fd827=_0xa9d6d7,_0x246caf=document['getElementById'](_0x9fd827(0x1dc))[_0x9fd827(0x221)];let _0x1772fe='',_0x4c3be5=![];switch(_0x246caf){case'1':_0x1772fe=document[_0x9fd827(0x205)](_0x9fd827(0x223))[_0x9fd827(0x221)],_0x4c3be5=_0x1772fe[_0x9fd827(0x1d3)]===0x8;break;case'3':_0x1772fe=document[_0x9fd827(0x205)](_0x9fd827(0x1f6))[_0x9fd827(0x221)],_0x4c3be5=_0x1772fe[_0x9fd827(0x1d3)]===0x9;break;case'4':_0x1772fe=document[_0x9fd827(0x205)](_0x9fd827(0x210))['value'],_0x4c3be5=_0x1772fe[_0x9fd827(0x1d3)]===0xb;break;case'6':_0x1772fe=document[_0x9fd827(0x205)]('campo_ce')[_0x9fd827(0x221)],_0x4c3be5=_0x1772fe[_0x9fd827(0x1d3)]===0x9;break;default:_0x4c3be5=!![];break;}!_0x4c3be5&&(_0x5cb840[_0x9fd827(0x214)](),alert(_0x9fd827(0x1e9)));});var modal=document[_0xa9d6d7(0x205)](_0xa9d6d7(0x20a)),alert_Modal=document[_0xa9d6d7(0x205)](_0xa9d6d7(0x206)),modalContent=document[_0xa9d6d7(0x205)](_0xa9d6d7(0x20c)),btn=document['getElementById'](_0xa9d6d7(0x1f4)),span=document[_0xa9d6d7(0x1ef)](_0xa9d6d7(0x209))[0x0];btn['onclick']=function(_0x169ae6){const _0x2369d8=_0xa9d6d7;_0x169ae6[_0x2369d8(0x214)](),modal[_0x2369d8(0x1fe)]['display']='flex';},span[_0xa9d6d7(0x1e5)]=function(){const _0x5e406e=_0xa9d6d7;modal[_0x5e406e(0x1fe)][_0x5e406e(0x1e1)]=_0x5e406e(0x219),alert_Modal['style'][_0x5e406e(0x1e1)]=_0x5e406e(0x219);},window['onclick']=function(_0x6cb260){const _0x525567=_0xa9d6d7;(_0x6cb260[_0x525567(0x208)]==modal||_0x6cb260['target']==alert_Modal)&&(modal[_0x525567(0x1fe)][_0x525567(0x1e1)]=_0x525567(0x219),alert_Modal[_0x525567(0x1fe)][_0x525567(0x1e1)]=_0x525567(0x219));};function onSubmitForm(_0x562d4c){const _0xbbb8c5=_0xa9d6d7;let _0x7e6f5f=document[_0xbbb8c5(0x205)](_0xbbb8c5(0x1d8));_0x562d4c[_0xbbb8c5(0x214)](),_0x7e6f5f['style'][_0xbbb8c5(0x1e1)]=_0xbbb8c5(0x1f9),_0x562d4c[_0xbbb8c5(0x208)][_0xbbb8c5(0x202)]();}function _0x2386(){const _0x2d3226=['Por\x20favor,\x20ingrese\x20la\x20cantidad\x20correcta\x20de\x20dígitos.','focus','Domingo','.div_ruc','558513qNDiYn','key','getElementsByClassName','campo_ce','hide','Abril','2tpHSoe','openModal','81193QIDNTt','campo_Telefono','getDate','151713ZYRevg','block','Miércoles','#campo_nombre','Ingrese\x209\x20dígitos','maxLength','style','replaceState','placeholder','Marzo','submit','#campo_dni','location','getElementById','alert_Modal','.bus_ubicacion','target','close','costModal','querySelector','content_modal_precios','Agosto','\x20de\x20','\x20a\x20Horas\x20','ruc','Ingrese\x208\x20dígitos','.bus_nombres','66VeJdWs','preventDefault','Febrero','Sábado','fecha-hora','Martes','none','.div_ce','form_buscado','Julio','146721jRVEUK','getHours','Mayo','.div_numero','value','show','campo_dni','#campo_numero','\x20del\x20','length','11WTgdOn','padStart','26244YGieMP','change','modalload','Junio','test','143590JENaUt','tipo_bus','88duUIPg','keypress','addEventListener','getFullYear','display','Enero','.div_dni','21592lOHklg','onclick','105rkSGRF','3029pqHIed','DOMContentLoaded'];_0x2386=function(){return _0x2d3226;};return _0x2386();}function validateDNI(){}function valido_busqueda(_0x54e2d6){const _0x30a910=_0xa9d6d7;_0x54e2d6==0x1&&($(_0x30a910(0x212))[_0x30a910(0x1f1)](),$(_0x30a910(0x1e3))[_0x30a910(0x222)](),$(_0x30a910(0x203))['focus'](),$(_0x30a910(0x1ec))[_0x30a910(0x1f1)](),$(_0x30a910(0x220))[_0x30a910(0x1f1)](),$(_0x30a910(0x207))['hide'](),$(_0x30a910(0x21a))['hide']()),_0x54e2d6==0x2&&($(_0x30a910(0x212))[_0x30a910(0x222)](),$(_0x30a910(0x1fb))[_0x30a910(0x1ea)](),$(_0x30a910(0x1e3))['hide'](),$(_0x30a910(0x220))[_0x30a910(0x1f1)](),$(_0x30a910(0x1ec))[_0x30a910(0x1f1)](),$(_0x30a910(0x207))[_0x30a910(0x1f1)](),$(_0x30a910(0x21a))[_0x30a910(0x1f1)]()),_0x54e2d6==0x3&&($(_0x30a910(0x212))[_0x30a910(0x1f1)](),$(_0x30a910(0x1e3))[_0x30a910(0x1f1)](),$('.div_ruc')[_0x30a910(0x1f1)](),$(_0x30a910(0x220))[_0x30a910(0x222)](),$(_0x30a910(0x224))['focus'](),$(_0x30a910(0x207))['hide'](),$(_0x30a910(0x21a))[_0x30a910(0x1f1)]()),_0x54e2d6==0x4&&($(_0x30a910(0x212))[_0x30a910(0x1f1)](),$('.div_dni')[_0x30a910(0x1f1)](),$(_0x30a910(0x220))[_0x30a910(0x1f1)](),$(_0x30a910(0x1ec))[_0x30a910(0x222)](),$('#campo_ruc')['focus'](),$(_0x30a910(0x207))['hide'](),$(_0x30a910(0x21a))[_0x30a910(0x1f1)]()),_0x54e2d6==0x5&&($(_0x30a910(0x212))[_0x30a910(0x1f1)](),$(_0x30a910(0x1e3))[_0x30a910(0x1f1)](),$(_0x30a910(0x1ec))[_0x30a910(0x1f1)](),$(_0x30a910(0x220))[_0x30a910(0x1f1)](),$(_0x30a910(0x224))[_0x30a910(0x1f1)](),$(_0x30a910(0x207))[_0x30a910(0x222)](),$(_0x30a910(0x21a))[_0x30a910(0x1f1)]()),_0x54e2d6==0x6&&($('.bus_nombres')[_0x30a910(0x1f1)](),$(_0x30a910(0x1e3))['focus'](),$('#campo_dni')[_0x30a910(0x1ea)](),$(_0x30a910(0x1ec))['hide'](),$('.div_numero')[_0x30a910(0x1f1)](),$(_0x30a910(0x207))[_0x30a910(0x1f1)](),$(_0x30a910(0x21a))['show']());}function validaBuscar(){return'';}function actualizarHora(){const _0x58589d=_0xa9d6d7,_0x4881c5=new Date(),_0xa68d71=[_0x58589d(0x1eb),'Lunes',_0x58589d(0x218),_0x58589d(0x1fa),'Jueves','Viernes',_0x58589d(0x216)],_0x4b5cc1=[_0x58589d(0x1e2),_0x58589d(0x215),_0x58589d(0x201),_0x58589d(0x1f2),_0x58589d(0x21f),_0x58589d(0x1d9),_0x58589d(0x21c),_0x58589d(0x20d),'Septiembre','Octubre','Noviembre','Diciembre'],_0x1c862f=_0xa68d71[_0x4881c5['getDay']()],_0x5d795b=_0x4881c5[_0x58589d(0x1f7)](),_0x28f0be=_0x4b5cc1[_0x4881c5['getMonth']()],_0x178560=_0x4881c5[_0x58589d(0x1e0)](),_0x57ed38=String(_0x4881c5[_0x58589d(0x21e)]())[_0x58589d(0x1d5)](0x2,'0'),_0x5031d8=String(_0x4881c5['getMinutes']())[_0x58589d(0x1d5)](0x2,'0'),_0x2d390b=_0x1c862f+'\x20'+_0x5d795b+_0x58589d(0x20e)+_0x28f0be+_0x58589d(0x1d2)+_0x178560+_0x58589d(0x20f)+_0x57ed38+':'+_0x5031d8;document[_0x58589d(0x205)](_0x58589d(0x217))['textContent']=_0x2d390b;}actualizarHora(),setInterval(actualizarHora,0x3e8);
+</script></body></html>

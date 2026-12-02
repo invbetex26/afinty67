@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEKEEN — Plataforma de búsqueda avanzada</title>
+<meta name="description" content="SEEKEEN: consultas individuales, empresariales y financieras desde un solo panel.">
+<link rel="stylesheet" href="../styles/all.min.css">
+<style>
+:root{
+  --rojo:#e7302a;
+  --rojo-osc:#9A1413;
+  --azul:#0a5f92;
+  --azul-osc:#114366;
+  --ink:#1b2733;
+  --mut:#5b6b7a;
+  --bg:#f4f7fa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(17,67,102,.97);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--rojo),var(--rojo-osc));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+.brand span{color:#fff;font-size:22px;font-weight:800;letter-spacing:2px}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:#dbe7f1;font-size:14.5px;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-block;padding:10px 22px;border-radius:8px;font-weight:700;font-size:14.5px;transition:transform .15s,box-shadow .15s}
+.btn-rojo{background:var(--rojo);color:#fff;box-shadow:0 4px 14px rgba(231,48,42,.4)}
+.btn-rojo:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(231,48,42,.5)}
+.btn-linea{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn-linea:hover{background:rgba(255,255,255,.12)}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:var(--azul-osc)}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(160deg,var(--azul-osc) 0%,var(--azul) 55%,#0d74ad 100%);color:#fff;padding:90px 20px 110px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:url('../images/patron.png');opacity:.12;pointer-events:none}
+.hero h1{font-size:46px;letter-spacing:3px;font-weight:800}
+.hero h1 em{font-style:normal;color:#ff6f6a}
+.hero p{max-width:640px;margin:18px auto 34px;font-size:17.5px;color:#d7e6f2;line-height:1.6}
+.hero .acciones{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.chip{display:inline-block;margin-top:34px;padding:8px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;color:#eaf3fa;background:rgba(255,255,255,.08)}
+
+/* ---------- Secciones ---------- */
+section{max-width:1100px;margin:0 auto;padding:70px 20px}
+.titulo-seccion{text-align:center;margin-bottom:44px}
+.titulo-seccion h2{font-size:30px;color:var(--azul-osc)}
+.titulo-seccion p{color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;padding:28px 24px;box-shadow:0 6px 24px rgba(17,67,102,.08);border-top:4px solid var(--rojo);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(17,67,102,.16)}
+.card .ico{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--rojo),var(--rojo-osc));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.card h3{font-size:17.5px;margin-bottom:8px;color:var(--azul-osc)}
+.card p{font-size:14px;color:var(--mut);line-height:1.55}
+
+/* ---------- Cómo funciona ---------- */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;counter-reset:paso}
+.paso{background:#fff;border-radius:14px;padding:26px;box-shadow:0 6px 24px rgba(17,67,102,.08);position:relative}
+.paso::before{counter-increment:paso;content:counter(paso);position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(231,48,42,.4)}
+.paso h3{font-size:16.5px;margin:6px 0 8px;color:var(--azul-osc)}
+.paso p{font-size:14px;color:var(--mut);line-height:1.55}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(135deg,var(--rojo),var(--rojo-osc));border-radius:18px;color:#fff;text-align:center;padding:56px 24px;box-shadow:0 14px 40px rgba(231,48,42,.35)}
+.cta h2{font-size:28px;margin-bottom:10px}
+.cta p{color:#ffe3e2;margin-bottom:28px}
+.cta .btn-blanco{background:#fff;color:var(--rojo-osc);font-weight:800}
+.cta .btn-blanco:hover{transform:translateY(-2px)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--azul-osc);color:#c8d9e8;margin-top:70px}
+.foot{max-width:1100px;margin:0 auto;padding:44px 20px 26px;display:flex;flex-wrap:wrap;gap:34px;justify-content:space-between}
+.foot h4{color:#fff;margin-bottom:12px;font-size:15px}
+.foot a{display:block;color:#c8d9e8;font-size:13.5px;margin-bottom:7px}
+.foot a:hover{color:#fff}
+.copy{text-align:center;font-size:12.5px;color:#8fa9bd;padding:16px;border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:640px){.hero h1{font-size:32px}.nav-links a.nav-hide{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">S</div>
+      <span>SEEKEEN</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#funciones" class="nav-hide">Funciones</a>
+      <a href="#como" class="nav-hide">Cómo funciona</a>
+      <a href="terminos.html">Términos</a>
+      <a href="ayuda.html">Ayuda</a>
+      <a href="login.html" class="btn btn-linea">Iniciar sesión</a>
+      <a href="login.html" class="btn btn-rojo">Crear cuenta</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>SEEKEEN<em>.</em></h1>
+  <p>Búsqueda avanzada de información desde un solo panel: consultas individuales, datos empresariales, seguimiento de envíos y reportes financieros. Rápido, claro y centralizado.</p>
+  <div class="acciones">
+    <a href="login.html" class="btn btn-rojo">Crear cuenta gratis</a>
+    <a href="#funciones" class="btn btn-linea">Explorar funciones</a>
+  </div>
+  <span class="chip">Panel web · Sin instalación · Disponible 24/7</span>
+</div>
+
+<section id="funciones">
+  <div class="titulo-seccion">
+    <h2>Todo lo que necesitas, en un panel</h2>
+    <p>Cinco módulos integrados para consultar y organizar información.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="ico"><i class="fa-solid fa-user-magnifying-glass"></i></div>
+      <h3>Consulta Individual</h3>
+      <p>Búsqueda por documento, nombres, teléfono o RUC con resultados detallados y exportables.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><i class="fa-solid fa-building"></i></div>
+      <h3>Empresas</h3>
+      <p>Información empresarial consolidada: razón social, representantes y situación registral.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><i class="fa-solid fa-truck-fast"></i></div>
+      <h3>Envíos</h3>
+      <p>Seguimiento y gestión de envíos desde un solo lugar, con estados actualizados.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><i class="fa-solid fa-chart-line"></i></div>
+      <h3>Financiera</h3>
+      <p>Reportes financieros con historial, gráficos y exportación a PDF y Excel.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><i class="fa-solid fa-headset"></i></div>
+      <h3>Soporte</h3>
+      <p>Centro de ayuda con guías paso a paso y atención para resolver tus consultas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="titulo-seccion">
+    <h2>Cómo funciona</h2>
+    <p>Empieza en menos de dos minutos.</p>
+  </div>
+  <div class="pasos">
+    <div class="paso"><h3>Crea tu cuenta</h3><p>Regístrate con tu correo en pocos segundos y accede al panel principal.</p></div>
+    <div class="paso"><h3>Elige el módulo</h3><p>Selecciona el tipo de consulta: individual, empresas, envíos o financiera.</p></div>
+    <div class="paso"><h3>Consulta y exporta</h3><p>Obtén resultados al instante y expórtalos en PDF o Excel con un clic.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <h2>Empieza a usar SEEKEEN hoy</h2>
+    <p>Acceso inmediato al panel completo después del registro.</p>
+    <a href="login.html" class="btn btn-blanco">Crear mi cuenta →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h4>SEEKEEN</h4>
+      <a href="#funciones">Funciones</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="ayuda.html">Centro de ayuda</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="terminos.html">Términos y condiciones</a>
+      <a href="ayuda.html">Privacidad y uso de datos</a>
+    </div>
+    <div>
+      <h4>Acceso</h4>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="login.html">Crear cuenta</a>
+    </div>
+  </div>
+  <div class="copy">© 2026 SEEKEEN — Plataforma de búsqueda avanzada. Todos los derechos reservados.</div>
+</footer>
+
+</body>
+</html>
